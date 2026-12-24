@@ -1286,8 +1286,8 @@ const SHARE = { x: FW / 2 - 300, y: 1306, w: 600, h: 92 };
 const shareReady = () => (G.mode === 'over' || G.mode === 'ending') && G.timer <= 0;
 const inShare = e => { const [x, y] = gamePos(e); return shareReady() && x >= SHARE.x && x <= SHARE.x + SHARE.w && y >= SHARE.y && y <= SHARE.y + SHARE.h; };
 function shareScore() {
-  const head = G.mode === 'ending' ? `DOPAMINE INVADER を全${ROUNDS.length}ラウンドクリア！` : `DOPAMINE INVADER で ROUND ${G.round}/${ROUNDS.length} まで到達！`;
-  const text = `${head}\nSCORE ${G.score.toLocaleString()}／MAX CHAIN ${G.maxCombo}／${(G.kills || 0).toLocaleString()}体撃破\n#DopamineInvader`;
+  const head = G.mode === 'ending' ? `ドーパミンインベーダーを全${ROUNDS.length}ラウンドクリア！` : `ドーパミンインベーダーで ROUND ${G.round}/${ROUNDS.length} まで到達！`;
+  const text = `${head}\nSCORE ${G.score.toLocaleString()}／MAX CHAIN ${G.maxCombo}／${(G.kills || 0).toLocaleString()}体撃破\n#ドーパミンインベーダー`;
   let url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
   if (/^https?:/.test(location.href)) url += '&url=' + encodeURIComponent(location.origin + location.pathname);   // 公開されているときだけ遊べるURLを付ける
   window.open(url, '_blank', 'noopener');
