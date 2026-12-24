@@ -1841,7 +1841,7 @@ function updatePlay(dt) {
   updateEnemyBullets(dt);
   updateItems(dt, false);
   // power
-  if (G.power && !(G.hyper > 0)) { const dur = (G.power === 'r' ? 9.5 * 1.5 * 0.8 : G.power === 'p' ? 9.5 * 1.5 : G.power === 'g' ? 11.5 : 9.5) * 0.85;   /* 強化時間は全色15%短縮 */ G.gauge[G.power] -= 100 / dur * dt; if (G.gauge[G.power] <= 0) endPower(false); }   // 爆破は約11.4秒
+  if (G.power && !(G.hyper > 0)) { const dur = (G.power === 'r' ? 9.5 * 1.5 * 0.8 * 0.8 : G.power === 'p' ? 9.5 * 1.5 : G.power === 'g' ? 11.5 * 0.9 : 9.5) * 0.85;   /* 爆破はさらに20%、拡散は10%短縮 */   /* 強化時間は全色15%短縮 */ G.gauge[G.power] -= 100 / dur * dt; if (G.gauge[G.power] <= 0) endPower(false); }   // 爆破は約11.4秒
   if (G.comboT > 0) { G.comboT -= dt; if (G.comboT <= 0) G.combo = 0; }
   if (G.tensFx) G.tensFx.t += dt;
   if (G.ichainT > 0) { G.ichainT -= dt; if (G.ichainT <= 0) G.ichain = 0; }
