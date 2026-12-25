@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>DOPAMINE INVADER</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ドーパミンインベーダー">
+<meta property="og:title" content="ドーパミンインベーダー（DOPAMINE INVADER）">
+<meta property="og:description" content="撃つ・当てる・拾う、すべての音がBGMに乗るボクセルのリズムシューティング。ブラウザですぐ遊べます。">
+<meta property="og:url" content="https://ginjake.github.io/dopaminInvader/">
+<meta property="og:image" content="https://ginjake.github.io/dopaminInvader/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ドーパミンインベーダー（DOPAMINE INVADER）">
+<meta name="twitter:description" content="撃つ・当てる・拾う、すべての音がBGMに乗るボクセルのリズムシューティング。ブラウザですぐ遊べます。">
+<meta name="twitter:image" content="https://ginjake.github.io/dopaminInvader/ogp.png">
 <meta name="description" content="A neon voxel rhythm shooter with a dynamic soundtrack and four power modes.">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1289,7 +1301,7 @@ function shareScore() {
   const head = G.mode === 'ending' ? `ドーパミンインベーダーを全${ROUNDS.length}ラウンドクリア！` : `ドーパミンインベーダーで ROUND ${G.round}/${ROUNDS.length} まで到達！`;
   const text = `${head}\nSCORE ${G.score.toLocaleString()}／MAX CHAIN ${G.maxCombo}／${(G.kills || 0).toLocaleString()}体撃破\n#ドーパミンインベーダー`;
   let url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
-  if (/^https?:/.test(location.href)) url += '&url=' + encodeURIComponent(location.origin + location.pathname);   // 公開されているときだけ遊べるURLを付ける
+  if (/^https?:/.test(location.href)) url += '&url=' + encodeURIComponent(location.origin + location.pathname.replace(/[^/]*$/, ''));   // フォルダーのURL（軽い入口ページ。カード画像はここから読まれる）   // 公開されているときだけ遊べるURLを付ける
   window.open(url, '_blank', 'noopener');
 }
 addEventListener('pointerdown', e => {
